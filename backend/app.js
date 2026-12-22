@@ -38,7 +38,12 @@ app.get("/api/products", async (req, res) => {
 
     res.json(formatted);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({
+      error: String(err),
+      cause: err?.cause ? String(err.cause) : null,
+      code: err?.cause?.code || null,
+      urlStartsWith: process.env.SUPABASE_URL?.slice(0, 20) || "MISSING",
+    });
   }
 });
 
